@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: camel-payment-reconciliation
+  datasource:
+    url: jdbc:h2:mem:settlement;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+camel:
+  springboot:
+    name: settlement-camel
+    main-run-controller: true
+    # Give in-flight exchanges a chance to finish before the JVM goes down.
+    shutdown-timeout: 30
+
+app:
+  settlement:
+    inbox: "data/inbox"
+    poll-delay: 5000
+  reconciliation:
+    period: 30000
+    initial-delay: 10000
+    batch-size: 500
+
+logging:
+  level:
+    com.dwisusanto.camelpay: DEBUG
+    org.apache.camel: INFO

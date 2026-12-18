@@ -1,0 +1,15 @@
+target/
+data/
+*.class
+*.jar
+*.log
+
+.idea/
+*.iml
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+
+.DS_Store
